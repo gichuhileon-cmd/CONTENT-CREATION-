@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leon Gichuhi — Brand & Content Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet" />
+    <style>
+         :root {
+            --black: #0a0a0a;
+            --white: #f5f0e8;
+            --cream: #ede8da;
+            --orange: #e8490f;
+            --gold: #c9a84c;
+            --green: #1a3a2a;
+            --green-light: #2d6e4e;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Syne', sans-serif;
+            overflow-x: hidden;
+        }
+        /* ─── NOISE OVERLAY ─── */
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.35;
+        }
+        /* ─── NAV ─── */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.4rem 3rem;
+            mix-blend-mode: difference;
+        }
+        
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.12em;
+            color: var(--white);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+        }
+        /* ─── HERO ─── */
+        
+        #hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-left {
+            background: var(--orange);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 6rem 3rem 4rem;
+            position: relative;
+        }
+        
+        .hero-left::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: 0;
+            bottom: 0;
+            width: 120px;
+            background: var(--orange);
+            clip-path: polygon(0 0, 0% 100%, 100% 100%);
+            z-index: 2;
+        }
+        
+        .hero-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--black);
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s ease both;
+        }
+        
+        .hero-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 9vw, 8rem);
+            line-height: 0.9;
+            color: var(--black);
+            animation: fadeUp 0.8s 0.15s ease both;
+        }
+        
+        .hero-name em {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            color: var(--black);
+        }
+        
+        .hero-desc {
+            margin-top: 2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--black);
+            opacity: 0.8;
+            max-width: 340px;
+            animation: fadeUp 0.8s 0.3s ease both;
+        }
+        
+        .hero-cta {
+            margin-top: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            animation: fadeUp 0.8s 0.45s ease both;
+            transition: background 0.2s, color 0.2s;
+        }
+        
+        .hero-cta:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+        
+        .hero-cta span {
+            font-size: 1.1rem;
+        }
+        
+        .hero-right {
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 6rem 3rem 4rem;
+            position: relative;
+        }
+        
+        .hero-big-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(5rem, 12vw, 11rem);
+            line-height: 0.85;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(245, 240, 232, 0.15);
+            text-align: right;
+            pointer-events: none;
+            animation: fadeIn 1.2s 0.2s ease both;
+        }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 3rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0.3;
+            writing-mode: vertical-rl;
+            animation: fadeIn 1s 1s ease both;
+        }
+        /* ─── SECTION BASE ─── */
+        
+        section {
+            padding: 8rem 3rem;
+        }
+        
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 1.2rem;
+        }
+        
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+        /* ─── ABOUT ─── */
+        
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            background: var(--cream);
+            color: var(--black);
+            padding: 8rem 3rem;
+        }
+        
+        #about .section-label {
+            color: var(--orange);
+        }
+        
+        #about .section-title {
+            color: var(--black);
+        }
+        
+        .about-body {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--black);
+            opacity: 0.75;
+        }
+        
+        .about-body p+p {
+            margin-top: 1rem;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .stat {
+            border-top: 2px solid var(--orange);
+            padding-top: 1rem;
+        }
+        
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--orange);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--black);
+            opacity: 0.6;
+            margin-top: 0.3rem;
+        }
+        /* ─── SERVICES ─── */
+        
+        #services {
+            background: var(--black);
+        }
+        
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(245, 240, 232, 0.08);
+        }
+        /* ─── SERVICE CARD (base) ─── */
+        
+        .service-card {
+            background: var(--black);
+            padding: 3rem 2.5rem;
+            position: relative;
+            transition: background 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card:hover {
+            background: #111;
+        }
+        
+        .service-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--orange);
+            margin-bottom: 2rem;
+        }
+        /* ─── VIDEO EMBED ─── */
+        
+        .service-video-wrap {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            background: #111;
+        }
+        
+        .service-video-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* ─── TIKTOK EMBED ─── */
+        
+        .service-tiktok-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            min-height: 480px;
+            align-items: flex-start;
+        }
+        
+        .service-tiktok-wrap blockquote {
+            margin: 0 !important;
+            max-width: 100% !important;
+        }
+        /* Fallback link card for TikTok */
+        
+        .tiktok-preview {
+            width: 100%;
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--white);
+            transition: border-color 0.2s;
+            min-height: 220px;
+            justify-content: center;
+        }
+        
+        .tiktok-preview:hover {
+            border-color: var(--orange);
+        }
+        
+        .tiktok-preview .tiktok-logo {
+            font-size: 2.5rem;
+        }
+        
+        .tiktok-preview .tiktok-handle {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--orange);
+        }
+        
+        .tiktok-preview .tiktok-cta {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.4;
+        }
+        
+        .service-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+        
+        .service-desc {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.5;
+            flex: 1;
+        }
+        
+        .service-arrow {
+            position: absolute;
+            bottom: 2rem;
+            right: 2.5rem;
+            font-size: 1.5rem;
+            opacity: 0.2;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        
+        .service-card:hover .service-arrow {
+            opacity: 0.8;
+            transform: translate(4px, -4px);
+        }
+        
+        .service-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.6rem 1.2rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: 1px solid rgba(232, 73, 15, 0.4);
+            color: var(--orange);
+            text-decoration: none;
+            transition: all 0.2s;
+            align-self: flex-start;
+        }
+        
+        .service-link-btn:hover {
+            background: var(--orange);
+            color: var(--white);
+            border-color: var(--orange);
+        }
+        /* ─── WORK / PROJECTS ─── */
+        
+        #work {
+            background: #111;
+        }
+        
+        .work-header {
+            margin-bottom: 4rem;
+        }
+        
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        
+        .project-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(245, 240, 232, 0.08);
+            transition: background 0.2s;
+            cursor: default;
+        }
+        
+        .project-item:last-child {
+            border-bottom: 1px solid rgba(245, 240, 232, 0.08);
+        }
+        
+        .project-item:hover {
+            background: rgba(232, 73, 15, 0.04);
+            padding-left: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .project-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--orange);
+            opacity: 0.5;
+        }
+        
+        .project-info {
+            flex: 1;
+        }
+        
+        .project-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--orange);
+            background: rgba(232, 73, 15, 0.1);
+            padding: 0.25rem 0.6rem;
+        }
+        
+        .project-year {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            opacity: 0.3;
+        }
+        /* ─── KEJA PLUG ─── */
+        
+        #keja {
+            background: var(--green);
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 3rem;
+        }
+        
+        #keja::before {
+            content: 'KEJA';
+            position: absolute;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28vw;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.04);
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            line-height: 1;
+        }
+        
+        .keja-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .keja-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--gold);
+            color: var(--black);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        #keja .section-title {
+            color: var(--white);
+            font-size: clamp(2.5rem, 5vw, 5rem);
+        }
+        
+        .keja-desc {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(245, 240, 232, 0.7);
+            margin-bottom: 2.5rem;
+        }
+        
+        .keja-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .keja-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        
+        .keja-features li::before {
+            content: '✦';
+            color: var(--gold);
+            font-size: 0.7rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+        
+        .keja-card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .keja-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .keja-card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .keja-card h4 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .keja-card p {
+            font-size: 0.82rem;
+            opacity: 0.6;
+            line-height: 1.5;
+        }
+        
+        .keja-card.highlight {
+            background: var(--gold);
+            border-color: transparent;
+        }
+        
+        .keja-card.highlight h4,
+        .keja-card.highlight p {
+            color: var(--black);
+        }
+        /* ─── CONTACT ─── */
+        
+        #contact {
+            background: var(--black);
+            text-align: center;
+            padding: 10rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #contact::before {
+            content: 'LET\'S';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22vw;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(245, 240, 232, 0.03);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        
+        .contact-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        #contact .section-label {
+            justify-content: center;
+            display: flex;
+        }
+        
+        .contact-headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-headline em {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            color: var(--orange);
+        }
+        
+        .contact-sub {
+            font-size: 1rem;
+            opacity: 0.5;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid rgba(245, 240, 232, 0.2);
+            color: var(--white);
+            transition: all 0.25s;
+        }
+        
+        .contact-link:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+        }
+        
+        .contact-link.primary {
+            background: var(--orange);
+            border-color: var(--orange);
+        }
+        
+        .contact-link.primary:hover {
+            background: transparent;
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+        /* ─── FOOTER ─── */
+        
+        footer {
+            background: #050505;
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(245, 240, 232, 0.05);
+        }
+        
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            color: var(--white);
+            opacity: 0.4;
+        }
+        
+        .footer-copy {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            color: var(--white);
+            opacity: 0.25;
+        }
+        /* ─── ANIMATIONS ─── */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        /* ─── SCROLL REVEAL ─── */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* ─── RESPONSIVE ─── */
+        
+        @media (max-width: 900px) {
+            nav {
+                padding: 1.2rem 1.5rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            #hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-left::after {
+                display: none;
+            }
+            .hero-right {
+                display: none;
+            }
+            #about {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 5rem 1.5rem;
+            }
+            section {
+                padding: 5rem 1.5rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .services-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .project-item {
+                grid-template-columns: 50px 1fr;
+            }
+            .project-year {
+                display: none;
+            }
+            .keja-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .keja-card-grid {
+                grid-template-columns: 1fr;
+            }
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#hero" class="nav-logo">LGM</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#keja">Keja Plug</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-left">
+            <p class="hero-tag">Brand & Content Creator · Nairobi, Kenya</p>
+            <h1 class="hero-name">Leon<br/><em>Gichuhi</em></h1>
+            <p class="hero-desc">Building brands that mean something. Crafting content that moves people — and businesses forward.</p>
+            <a href="#work" class="hero-cta"><span>→</span> View My Work</a>
+        </div>
+        <div class="hero-right">
+            <div class="hero-big-text">
+                BRAND<br/>STORY<br/>MAKER
+            </div>
+            <span class="hero-scroll">Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="reveal">
+            <p class="section-label">About Me</p>
+            <h2 class="section-title">Strategy.<br/>Story. Scale.</h2>
+            <div class="about-body">
+                <p>I'm Nice — a brand and content creator based in Nairobi, Kenya. I work at the intersection of strategy and storytelling, helping businesses and entrepreneurs build recognizable, compelling presences.</p>
+                <p>With a background in IT and a passion for entrepreneurship, I bring a systems-thinking mindset to every creative project — because great content isn't just art, it's architecture.</p>
+            </div>
+        </div>
+        <div class="about-stats reveal">
+            <div class="stat">
+                <div class="stat-num">3+</div>
+                <div class="stat-label">Years Creating</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Platforms Active</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">1</div>
+                <div class="stat-label">Brand Launched</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">∞</div>
+                <div class="stat-label">Ideas in the Pipeline</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="services-header reveal">
+            <div>
+                <p class="section-label">What I Do</p>
+                <h2 class="section-title">Services</h2>
+            </div>
+        </div>
+        <div class="services-grid">
+
+            <!-- SERVICE 01 — House Hunting Video -->
+            <div class="service-card reveal">
+                <p class="service-num">01</p>
+                <div class="service-video-wrap">
+                    <iframe src="https://www.youtube.com/embed/Fyz60lT51OU" title="House Hunting in Nairobi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+                    </iframe>
+                </div>
+                <h3 class="service-title">Real Estate Content & House Hunting</h3>
+                <p class="service-desc">On-the-ground property video content — walking audiences through real Nairobi rental spaces with storytelling that builds trust and drives enquiries.</p>
+                <a href="https://youtu.be/Fyz60lT51OU?si=lZNQ4r3wzqNXcoB_" target="_blank" class="service-link-btn">Watch on YouTube ↗</a>
+            </div>
+
+            <!-- SERVICE 02 — Geseal Caterers TikTok -->
+            <div class="service-card reveal">
+                <p class="service-num">02</p>
+                <div class="tiktok-preview" onclick="window.open('https://www.tiktok.com/@geseal.caterers?_r=1&_t=ZS-96O4DrcYfA7','_blank')" style="cursor:pointer;">
+                    <div class="tiktok-logo">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M38.4 18.4C35.2 18.4 32.3 17.3 30 15.5V28.8C30 35.3 24.7 40.6 18.2 40.6C11.7 40.6 6.4 35.3 6.4 28.8C6.4 22.3 11.7 17 18.2 17C18.8 17 19.4 17.1 20 17.2V23.5C19.4 23.3 18.8 23.2 18.2 23.2C15.1 23.2 12.6 25.7 12.6 28.8C12.6 31.9 15.1 34.4 18.2 34.4C21.3 34.4 23.8 31.9 23.8 28.8V7.4H30C30 13 33.7 17.7 38.8 18.3L38.4 18.4Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="tiktok-handle">@geseal.caterers</div>
+                        <div style="font-size: 0.95rem; opacity: 0.7; margin-top: 0.4rem;">Geseal Caterers</div>
+                    </div>
+                    <div class="tiktok-cta">View Account on TikTok ↗</div>
+                </div>
+                <h3 class="service-title">Social Media Management — Food & Catering</h3>
+                <p class="service-desc">Managing Geseal Caterers' TikTok presence — building appetite-driven content that showcases their food, story, and service to a hungry audience.</p>
+                <a href="https://www.tiktok.com/@geseal.caterers?_r=1&_t=ZS-96O4DrcYfA7" target="_blank" class="service-link-btn">View on TikTok ↗</a>
+            </div>
+
+            <!-- SERVICE 03 — Keja Plug TikTok -->
+            <div class="service-card reveal">
+                <p class="service-num">03</p>
+                <div class="tiktok-preview" onclick="window.open('https://www.tiktok.com/@keja_plug?_r=1&_t=ZS-96O1IfNWAy8','_blank')" style="cursor:pointer;">
+                    <div class="tiktok-logo">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M38.4 18.4C35.2 18.4 32.3 17.3 30 15.5V28.8C30 35.3 24.7 40.6 18.2 40.6C11.7 40.6 6.4 35.3 6.4 28.8C6.4 22.3 11.7 17 18.2 17C18.8 17 19.4 17.1 20 17.2V23.5C19.4 23.3 18.8 23.2 18.2 23.2C15.1 23.2 12.6 25.7 12.6 28.8C12.6 31.9 15.1 34.4 18.2 34.4C21.3 34.4 23.8 31.9 23.8 28.8V7.4H30C30 13 33.7 17.7 38.8 18.3L38.4 18.4Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="tiktok-handle">@keja_plug</div>
+                        <div style="font-size: 0.95rem; opacity: 0.7; margin-top: 0.4rem;">Keja Plug</div>
+                    </div>
+                    <div class="tiktok-cta">View Account on TikTok ↗</div>
+                </div>
+                <h3 class="service-title">Brand Content — Rental Housing Platform</h3>
+                <p class="service-desc">Full content strategy and creation for Keja Plug's TikTok — showcasing Nairobi rental properties through scroll-stopping video that converts viewers into leads.</p>
+                <a href="https://www.tiktok.com/@keja_plug?_r=1&_t=ZS-96O1IfNWAy8" target="_blank" class="service-link-btn">View on TikTok ↗</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+        <div class="work-header reveal">
+            <p class="section-label">Portfolio</p>
+            <h2 class="section-title">Selected Work</h2>
+        </div>
+        <div class="projects-list">
+            <a href="https://www.instagram.com/keja_plug_ke?igsh=MXNzcnkyaDNzZmI2Mw==" target="_blank" class="project-item reveal" style="text-decoration:none; color: inherit;">
+                <span class="project-num">001</span>
+                <div class="project-info">
+                    <h3 class="project-name">Keja Plug Brand Launch</h3>
+                    <div class="project-tags">
+                        <span class="tag">Brand Strategy</span>
+                        <span class="tag">Social Media</span>
+                        <span class="tag">Content Calendar</span>
+                    </div>
+                </div>
+                <span class="project-year">2024–25 ↗</span>
+            </a>
+            <a href="https://www.tiktok.com/@keja_plug?_r=1&_t=ZS-96O1IfNWAy8" target="_blank" class="project-item reveal" style="text-decoration:none; color: inherit;">
+                <span class="project-num">002</span>
+                <div class="project-info">
+                    <h3 class="project-name">Rental Housing Content Series</h3>
+                    <div class="project-tags">
+                        <span class="tag">TikTok</span>
+                        <span class="tag">Instagram</span>
+                        <span class="tag">Real Estate</span>
+                    </div>
+                </div>
+                <span class="project-year">2025 ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/leongichuhi" target="_blank" class="project-item reveal" style="text-decoration:none; color: inherit;">
+                <span class="project-num">003</span>
+                <div class="project-info">
+                    <h3 class="project-name">Personal IT/Tech Brand</h3>
+                    <div class="project-tags">
+                        <span class="tag">LinkedIn</span>
+                        <span class="tag">Portfolio</span>
+                        <span class="tag">Career Content</span>
+                    </div>
+                </div>
+                <span class="project-year">2025 ↗</span>
+            </a>
+            <a href="https://www.facebook.com/share/1BFfXTYzsL/" target="_blank" class="project-item reveal" style="text-decoration:none; color: inherit;">
+                <span class="project-num">004</span>
+                <div class="project-info">
+                    <h3 class="project-name">Entrepreneurship Storytelling</h3>
+                    <div class="project-tags">
+                        <span class="tag">Facebook</span>
+                        <span class="tag">Copywriting</span>
+                        <span class="tag">Business</span>
+                    </div>
+                </div>
+                <span class="project-year">2025 ↗</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- KEJA PLUG -->
+    <section id="keja">
+        <div class="keja-inner">
+            <div class="reveal">
+                <span class="keja-badge">✦ Featured Brand</span>
+                <p class="section-label" style="color: var(--gold);">Keja Plug</p>
+                <h2 class="section-title">Modern Homes.<br/>Real Families.<br/>Nairobi.</h2>
+                <p class="keja-desc">Keja Plug is my flagship brand — a Nairobi-based rental housing platform helping families find modern, affordable, verified homes. Built from scratch with full brand strategy, content systems, and multi-platform social presence.</p>
+                <ul class="keja-features">
+                    <li>Full brand identity — name, voice, visual direction</li>
+                    <li>Active on Instagram, Facebook, and TikTok</li>
+                    <li>Monthly content calendar and posting strategy</li>
+                    <li>Targeting Nairobi families seeking quality rentals</li>
+                </ul>
+                <div style="display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;">
+                    <a href="https://www.instagram.com/keja_plug_ke?igsh=MXNzcnkyaDNzZmI2Mw==" target="_blank" class="contact-link" style="padding: 0.7rem 1.4rem; font-size: 0.65rem; border-color: var(--gold); color: var(--gold);">Instagram ↗</a>
+                    <a href="https://www.tiktok.com/@keja_plug?_r=1&_t=ZS-96O1IfNWAy8" target="_blank" class="contact-link" style="padding: 0.7rem 1.4rem; font-size: 0.65rem; border-color: var(--gold); color: var(--gold);">TikTok ↗</a>
+                    <a href="https://www.facebook.com/share/1BFfXTYzsL/" target="_blank" class="contact-link" style="padding: 0.7rem 1.4rem; font-size: 0.65rem; border-color: var(--gold); color: var(--gold);">Facebook ↗</a>
+                </div>
+            </div>
+            <div class="keja-card-grid reveal">
+                <div class="keja-card highlight">
+                    <div class="keja-card-icon">🏠</div>
+                    <h4>Verified Listings</h4>
+                    <p>Curated, trustworthy rental properties for families.</p>
+                </div>
+                <div class="keja-card">
+                    <div class="keja-card-icon">📱</div>
+                    <h4>Social First</h4>
+                    <p>Built for discovery on Instagram, TikTok & Facebook.</p>
+                </div>
+                <div class="keja-card">
+                    <div class="keja-card-icon">📍</div>
+                    <h4>Nairobi Focus</h4>
+                    <p>Hyper-local expertise across key Nairobi neighbourhoods.</p>
+                </div>
+                <div class="keja-card">
+                    <div class="keja-card-icon">📈</div>
+                    <h4>Growth Strategy</h4>
+                    <p>Multi-market expansion vision built into the brand DNA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-inner">
+            <p class="section-label">Get in Touch</p>
+            <h2 class="contact-headline reveal">Let's Build<br/><em>Something</em><br/>Bold.</h2>
+            <p class="contact-sub reveal">Whether you need brand strategy, content creation, or just want to talk ideas — I'm open to conversations that lead somewhere.</p>
+            <div class="contact-links reveal">
+                <a href="mailto:leongichuhi91@gmail.com" class="contact-link primary">✉ Email Me</a>
+                <a href="https://wa.me/254746991236" target="_blank" class="contact-link" style="background: #25D366; border-color: #25D366; color: #fff;">💬 WhatsApp</a>
+                <a href="https://www.instagram.com/keja_plug_ke?igsh=MXNzcnkyaDNzZmI2Mw==" target="_blank" class="contact-link">Instagram</a>
+                <a href="https://www.linkedin.com/in/leongichuhi" target="_blank" class="contact-link">LinkedIn</a>
+                <a href="https://www.tiktok.com/@keja_plug?_r=1&_t=ZS-96O1IfNWAy8" target="_blank" class="contact-link">TikTok</a>
+                <a href="https://www.facebook.com/share/1BFfXTYzsL/" target="_blank" class="contact-link">Facebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <span class="footer-logo">LEON GICHUHI MUIRURI</span>
+        <span class="footer-copy">© 2025 · Nairobi, Kenya · Brand & Content Creator</span>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(el => {
+                if (el.isIntersecting) {
+                    el.target.classList.add('visible');
+                    observer.unobserve(el.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Parallax hero text
+        const heroRight = document.querySelector('.hero-big-text');
+        if (heroRight) {
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY;
+                heroRight.style.transform = `translateY(${y * 0.25}px)`;
+            });
+        }
+    </script>
+
+</body>
+
+</html>
